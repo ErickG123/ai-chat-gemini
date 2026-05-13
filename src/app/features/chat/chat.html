@@ -1,0 +1,110 @@
+<div class="flex h-screen bg-white overflow-hidden">
+  <aside class="w-16rem lg:w-20rem bg-gray-900 text-gray-100 flex flex-column transition-all flex-shrink-0">
+    <div class="p-3">
+      <p-button label="Novo Chat" icon="pi pi-plus"
+        styleClass="w-full p-button-outlined text-gray-100 border-gray-600 hover:bg-gray-800"
+        (onClick)="createNewChat()">
+      </p-button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-2 flex flex-column gap-1">
+      @for (chat of chats(); track chat.id) {
+      <div
+        class="p-3 border-round cursor-pointer transition-colors transition-duration-150 flex align-items-center justify-content-between group"
+        [class]="chat.id === activeChatId() ? 'bg-gray-800 font-semibold' : 'hover:bg-gray-800 text-gray-400'"
+        (click)="selectChat(chat.id)">
+
+        <div class="flex align-items-center overflow-hidden">
+          <i class="pi pi-message mr-3 text-sm"></i>
+          <span class="white-space-nowrap overflow-hidden text-overflow-ellipsis text-sm">{{ chat.title }}</span>
+        </div>
+
+        <p-button icon="pi pi-trash"
+          styleClass="p-button-rounded p-button-text p-button-danger w-2rem h-2rem p-0 flex-shrink-0"
+          (onClick)="deleteChat(chat.id, $event)">
+        </p-button>
+      </div>
+      }
+    </div>
+
+    <div class="p-3 border-top-1 border-gray-800 flex align-items-center justify-content-between">
+      <div class="flex align-items-center gap-2 overflow-hidden">
+        <p-avatar icon="pi pi-user" shape="circle" styleClass="bg-gray-700 text-white" size="normal"></p-avatar>
+        <span class="text-xs text-gray-400 white-space-nowrap overflow-hidden text-overflow-ellipsis"
+          [title]="user()?.email">
+          {{ user()?.email }}
+        </span>
+      </div>
+      <p-button icon="pi pi-sign-out" styleClass="p-button-rounded p-button-text text-gray-400 hover:text-white"
+        (onClick)="logout()"></p-button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-column relative h-screen">
+    @if (activeChatId()) {
+    <div class="flex-1 overflow-y-auto p-4 md:p-5 flex flex-column gap-3" #scrollContainer>
+      <div class="max-w-4xl mx-auto w-full flex flex-column gap-4">
+        @for (msg of messages(); track msg.id) {
+        <div class="flex gap-3" [class.flex-row-reverse]="msg.role === 'user'">
+          <p-avatar [icon]="msg.role === 'user' ? 'pi pi-user' : 'pi pi-sparkles'"
+            [styleClass]="msg.role === 'user' ? 'bg-primary text-white shadow-1' : 'bg-purple-500 text-white shadow-1'"
+            shape="circle">
+          </p-avatar>
+
+          <div class="p-3 border-round-2xl line-height-3 text-sm md:text-base shadow-1"
+            [class]="msg.role === 'user' ? 'bg-primary text-white border-noround-top-right max-w-full md:max-w-30rem' : 'surface-100 text-800 border-noround-top-left w-full overflow-hidden'"
+            style="word-break: break-word;">
+
+            <!-- Renderização Condicional do Texto vs Markdown -->
+            @if (msg.role === 'user') {
+            <div style="white-space: pre-wrap;">{{ msg.content }}</div>
+            } @else {
+            <markdown [data]="msg.content" class="markdown-chat"></markdown>
+            }
+          </div>
+        </div>
+        }
+
+        @if (isGenerating()) {
+        <div class="flex gap-3 fadein animation-duration-300">
+          <p-avatar icon="pi pi-sparkles" styleClass="bg-purple-500 text-white shadow-1" shape="circle"></p-avatar>
+          <div
+            class="p-3 border-round-2xl border-noround-top-left surface-100 text-800 flex align-items-center gap-2 shadow-1 text-sm">
+            <i class="pi pi-spin pi-spinner text-purple-500"></i>
+            <span class="text-600 font-medium">O Gemini está digitando...</span>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="p-3 bg-white w-full border-top-1 surface-border">
+      <div
+        class="max-w-4xl mx-auto surface-card border-1 surface-border border-round-3xl shadow-2 p-1 flex align-items-end gap-2 focus-within:border-primary transition-colors">
+        <textarea pInputTextarea [(ngModel)]="currentPrompt" [autoResize]="true" rows="1"
+          class="flex-1 border-none shadow-none outline-none p-3 bg-transparent"
+          style="max-height: 150px; resize: none;" placeholder="Pergunte qualquer coisa..."
+          (keydown.enter)="onEnter($event)">
+          </textarea>
+
+        <p-button icon="pi pi-send" [disabled]="!currentPrompt() || isGenerating()" (onClick)="sendMessage()"
+          styleClass="p-button-rounded p-button-primary w-3rem h-3rem mb-1 mr-1 flex-shrink-0">
+        </p-button>
+      </div>
+      <div class="text-center text-xs text-500 mt-2 font-medium">
+        A IA pode cometer erros. Considere verificar informações importantes.
+      </div>
+    </div>
+    } @else {
+    <div class="flex-1 flex flex-column align-items-center justify-content-center text-center p-5 fadein bg-white">
+      <div class="surface-100 border-circle w-6rem h-6rem flex align-items-center justify-content-center mb-4 shadow-1">
+        <i class="pi pi-sparkles text-5xl text-purple-500"></i>
+      </div>
+      <h2 class="text-900 text-3xl font-bold mb-2">Como posso ajudar?</h2>
+      <p class="text-600 mb-5 max-w-20rem">Selecione uma conversa no menu lateral ou inicie um novo chat.</p>
+      <p-button label="Novo Chat" icon="pi pi-plus" styleClass="p-button-rounded p-button-primary px-4 py-2"
+        (onClick)="createNewChat()"></p-button>
+    </div>
+    }
+  </main>
+</div>

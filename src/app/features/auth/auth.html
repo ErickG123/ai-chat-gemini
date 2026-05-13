@@ -1,0 +1,69 @@
+<p-toast position="top-center"></p-toast>
+
+<div class="flex min-h-screen surface-ground">
+  <div class="hidden lg:flex w-6 flex-column justify-content-center align-items-center p-6 text-white"
+    style="background: linear-gradient(135deg, var(--p-primary-600) 0%, #0f172a 100%);">
+    <i class="pi pi-sparkles mb-4" style="font-size: 5rem;"></i>
+    <h1 class="text-5xl font-bold mb-3">Assistente IA</h1>
+    <p class="text-xl text-center max-w-20rem opacity-80" style="line-height: 1.5;">
+      Converse, explore ideias e resolva problemas em instantes com o poder da Inteligência Artificial.
+    </p>
+  </div>
+
+  <div class="flex-1 flex align-items-center justify-content-center">
+    <div class="w-full max-w-26rem p-5 surface-card border-round-2xl shadow-4 mx-3 lg:mx-0">
+
+      <div class="text-center mb-6">
+        <i class="pi pi-sparkles text-primary text-4xl mb-3 lg:hidden"></i>
+        <h2 class="text-3xl font-bold text-900 mb-2 mt-0">
+          {{ isLogin() ? 'Bem-vindo de volta' : 'Crie sua conta' }}
+        </h2>
+        <p class="text-600 m-0">
+          {{ isLogin() ? 'Insira suas credenciais para acessar o chat.' : 'Preencha os dados abaixo para começar.' }}
+        </p>
+      </div>
+
+      <div class="flex flex-column gap-4 pt-2">
+
+        @if (!isLogin()) {
+        <div class="flex flex-column gap-2">
+          <label for="name" class="font-semibold text-900">Nome completo</label>
+          <input pInputText id="name" type="text" [(ngModel)]="name" class="w-full p-inputtext-lg"
+            placeholder="Digite seu nome" />
+        </div>
+        }
+
+        <div class="flex flex-column gap-2">
+          <label for="email" class="font-semibold text-900">E-mail</label>
+          <p-iconfield>
+            <p-inputicon styleClass="pi pi-envelope"></p-inputicon>
+            <input pInputText id="email" type="email" [(ngModel)]="email" class="w-full p-inputtext-lg"
+              placeholder="Digite seu e-mail" />
+          </p-iconfield>
+        </div>
+
+        <div class="flex flex-column gap-2">
+          <label for="password" class="font-semibold text-900">Senha</label>
+          <p-password id="password" [(ngModel)]="password" [toggleMask]="true" [feedback]="!isLogin()"
+            styleClass="w-full" inputStyleClass="w-full p-inputtext-lg" placeholder="Digite sua senha"
+            promptLabel="Digite uma senha forte" weakLabel="Fraca" mediumLabel="Média" strongLabel="Forte">
+          </p-password>
+        </div>
+
+        <p-button [label]="isLogin() ? 'Entrar no Chat' : 'Criar Conta'" icon="pi pi-arrow-right" iconPos="right"
+          [loading]="loading()" (onClick)="handleAuth()" styleClass="w-full p-button-lg shadow-2 mt-3 border-round-xl">
+        </p-button>
+
+        <p-divider align="center">
+          <span class="text-500 text-sm">OU</span>
+        </p-divider>
+
+        <p-button [label]="isLogin() ? 'Ainda não tem conta? Registre-se' : 'Já tem uma conta? Faça login'"
+          icon="pi pi-user" styleClass="w-full p-button-text p-button-secondary border-round-xl"
+          (onClick)="isLogin.set(!isLogin())">
+        </p-button>
+      </div>
+
+    </div>
+  </div>
+</div>

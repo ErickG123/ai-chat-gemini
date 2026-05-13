@@ -1,1 +1,47 @@
-/* You can add global styles to this file, and also import other style files */
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+@import "prismjs/themes/prism-okaidia.css";
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-family, sans-serif);
+  background-color: var(--p-surface-100, #f8f9fa);
+}
+
+.markdown-chat {
+  p:first-child {
+    margin-top: 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  pre {
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-x: auto;
+    background-color: #1e1e1e !important;
+  }
+
+  code {
+    font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+    font-size: 0.9em;
+  }
+
+  :not(pre)>code {
+    background: rgba(0, 0, 0, 0.1);
+    color: #e06c75;
+    padding: 2px 4px;
+    border-radius: 4px;
+  }
+
+  ul,
+  ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+  }
+}
